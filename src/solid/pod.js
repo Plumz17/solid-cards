@@ -305,7 +305,10 @@ export async function listDecks(containerUrl) {
   const container = await getSolidDataset(containerUrl, { fetch });
   const deckFolders = getContainedResourceUrlAll(container)
     .filter((url) => new URL(url).pathname.endsWith("/"));
-  const folders = await Promise.all(deckFolders.map((folderUrl) => getSolidDataset(folderUrl, { fetch })));
+  // allSettled: right after a delete the listing can still name the removed folder (404), so skip
+  // folders that can't be opened instead of failing the whole list.
+  const folderResults = await Promise.allSettled(deckFolders.map((folderUrl) => getSolidDataset(folderUrl, { fetch })));
+  const folders = folderResults.filter((r) => r.status === "fulfilled").map((r) => r.value);
   const urls = folders.flatMap((folder) => getContainedResourceUrlAll(folder)
     .filter((url) => url.toLowerCase().endsWith(".ttl")));
 
