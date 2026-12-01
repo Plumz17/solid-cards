@@ -41,7 +41,7 @@ body {
 }
 
 #app {
-  max-width: 760px;
+  max-width: 1100px; /* same width on every screen */
   margin: 0 auto;
   padding: 20px 16px 80px;
 }
@@ -484,6 +484,17 @@ label {
   flex-direction: column;
   align-items: flex-end;
   gap: 10px;
+}
+
+/* ---------- Wider than a phone: decks sit in a grid ---------- */
+@media (min-width: 561px) {
+  .deck-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .deck-grid .deck-item { flex-direction: column; align-items: stretch; margin: 0; }
+  .deck-grid .deck-side { align-items: flex-start; }
 }
 
 /* ---------- Friends: WebIDs are long, so they wrap; each public deck is a row inside the friend's tile ---------- */

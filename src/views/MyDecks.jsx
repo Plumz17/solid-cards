@@ -63,24 +63,26 @@ export default function MyDecks({ container, decks, setDecks, onOpen, onNew, onP
       {decks?.length === 0 && <Empty title="No decks yet">Create your first deck to get started.</Empty>}
 
       {/* One tile per deck */}
-      {decks?.map((d) => (
-        <div key={d.url} className="tile deck-item">
-          <div className="deck-info">
-            <h2>{d.name}</h2>
-            <p className="muted">
-              {d.cardCount} card{d.cardCount === 1 ? "" : "s"}
-              {d.isBasedOn && <> · <span className="badge badge-clone">Clone</span></>}
-            </p>
-            <p className="muted">Sharing settings are in Edit.</p>
-          </div>
-          <div className="deck-side">
-            <div className="row">
-              <button className="btn btn-ghost btn-small" onClick={() => onOpen(d.url)}>✎ Edit</button>
-              <button className="btn btn-amber btn-small" disabled={d.cardCount === 0} onClick={() => onStudy(d.url)}>▶ Study</button>
+      <div className="deck-grid">
+        {decks?.map((d) => (
+          <div key={d.url} className="tile deck-item">
+            <div className="deck-info">
+              <h2>{d.name}</h2>
+              <p className="muted">
+                {d.cardCount} card{d.cardCount === 1 ? "" : "s"}
+                {d.isBasedOn && <> · <span className="badge badge-clone">Clone</span></>}
+              </p>
+              <p className="muted">Sharing settings are in Edit.</p>
+            </div>
+            <div className="deck-side">
+              <div className="row">
+                <button className="btn btn-ghost btn-small" onClick={() => onOpen(d.url)}>✎ Edit</button>
+                <button className="btn btn-amber btn-small" disabled={d.cardCount === 0} onClick={() => onStudy(d.url)}>▶ Study</button>
+              </div>
             </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </>
   );
 }
