@@ -4,15 +4,12 @@ SolidCard adalah aplikasi web flashcard berbasis [Solid](https://solidproject.or
 
 ## Fitur
 
-- **Masuk dengan Solid:** pilih provider Solid (default: `https://solidcommunity.net`) dan autentikasi melalui provider tersebut. Sesi sebelumnya dipulihkan saat aplikasi dibuka kembali.
-- **Kelola deck di Pod sendiri:** lihat daftar deck dan jumlah kartu, buat deck, ubah nama/deskripsi, edit kartu, serta hapus deck. Deck baru bersifat privat secara default.
-- **Buat dan atur kartu:** setiap kartu memiliki sisi depan dan belakang; tambahkan, hapus, atau ubah urutan kartu.
-- **Gambar kartu:** tambahkan gambar terpisah di sisi depan dan belakang. Format yang didukung JPEG, PNG, GIF, dan WebP, hingga 5 MB per gambar.
-- **Privasi dan berbagi:** ubah deck menjadi publik atau privat dan salin tautan untuk dibagikan. Deck publik dapat dibaca siapa saja, tetapi hanya pemilik yang dapat mengubahnya. Gambar mengikuti pengaturan akses deck.
-- **Pratinjau dan kloning:** buka tautan aplikasi atau URL file deck untuk melihat deck secara read-only, termasuk tanpa login jika deck publik. Balik kartu di pratinjau, lalu kloning deck ke Pod sendiri. Klon merupakan salinan terpisah; perubahan atau penghapusan deck asli tidak mengubah klon.
-- **Belajar:** pelajari kartu satu per satu dengan urutan acak atau urutan deck, batasi jumlah kartu, dan tandai “Again” atau “Got it”. Tersedia progress, stopwatch opsional, musik latar opsional, dan ringkasan sesi. Progress sesi tidak disimpan ke Pod.
-- **Friends:** ikuti pengguna menggunakan WebID, berhenti mengikuti, dan lihat deck publik mereka. Daftar orang yang diikuti disimpan di Pod pengguna.
-- **Tautan setelah login:** membuka tautan deck, lalu login jika diperlukan, akan mengembalikan pengguna ke deck tersebut.
+- **Login dan Penyimpanan Personal:** masuk melalui Solid provider dan simpan deck langsung ke Solid Pod milik pengguna.
+- **Pengelolaan Deck dan Kartu:** buat, lihat, ubah, dan hapus deck maupun kartu, termasuk menambahkan gambar pada kedua sisi kartu.
+- **Preview dan Study Mode:** pratinjau deck dan pelajari flashcard dengan urutan yang dapat diatur, batas jumlah kartu, pelacakan progres, stopwatch, dan musik latar.
+- **Berbagi Deck:** atur deck menjadi publik atau privat dan bagikan deck publik melalui tautan dengan akses hanya-baca bagi pengguna lain.
+- **Friends:** ikuti pengguna lain menggunakan WebID dan lihat deck publik milik mereka.
+- **Clone Deck:** salin deck publik beserta kartu dan gambarnya ke Pod sendiri sebagai salinan yang terpisah dari deck asli.
 
 ## Menjalankan secara lokal
 
