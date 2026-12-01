@@ -247,6 +247,9 @@ label {
   align-items: flex-start;
   gap: 12px;
 }
+/* Page title row (My decks): title sits on the same bottom line as the buttons beside it */
+.spread:has(> h1) { align-items: flex-end; }
+.spread:has(> h1) > h1 { margin-bottom: 4px; } /* lines up with the buttons' text, above their 4px lip */
 .muted { color: var(--muted); }
 
 /* ---------- Badges & visibility toggle ---------- */
@@ -502,9 +505,10 @@ label {
   .deck-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 16px;
+    gap: 12px;
   }
-  .deck-grid .deck-item { flex-direction: column; align-items: stretch; margin: 0; }
+  /* Tighter tiles so two rows of decks fit on a laptop screen */
+  .deck-grid .deck-item { flex-direction: column; align-items: stretch; margin: 0; padding: 16px 20px; gap: 8px; }
   .deck-grid .deck-side { align-items: flex-start; }
 }
 

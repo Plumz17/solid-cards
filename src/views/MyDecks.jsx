@@ -48,7 +48,8 @@ export default function MyDecks({ container, decks, setDecks, onOpen, onNew, onP
 
       {/* Paste a deck link (app link or raw deck URL) */}
       <form className="tile" onSubmit={openLink}>
-        <label htmlFor="link">Paste a deck link</label>
+        <h2>Open a shared deck</h2>
+        <p className="muted">Got a deck link from a friend? Paste it here to preview, study, or clone the deck.</p>
         <div className="row">
           <input id="link" className="grow" placeholder="https://… or app link" value={link}
             onChange={(e) => { setLink(e.target.value); setLinkError(""); }} />
