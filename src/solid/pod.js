@@ -324,7 +324,8 @@ export async function listDecks(containerUrl) {
   const decks = results.filter((r) => r.status === "fulfilled").map((r) => r.value);
   const failed = results.find((r) => r.status === "rejected");
   if (decks.length === 0 && failed) throw failed.reason;
-  return decks;
+  // The pod lists folders in no fixed order, so sort A–Z by name to keep the list stable.
+  return decks.sort((a, b) => a.name.localeCompare(b.name));
 }
 
 // Download one deck file. Rejects (with a message) if it is private, missing or not a deck.

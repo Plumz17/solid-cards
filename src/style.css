@@ -358,6 +358,17 @@ label {
 }
 .flip-face.tall .card-image { max-height: 160px; }
 
+/* "Images (n)" dropdown on each card in the editor; styled like the field labels */
+.image-dropdown summary {
+  margin-top: 12px;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+}
+
 .image-help {
   font-size: 0.8rem;
   margin-top: 6px;
@@ -502,6 +513,40 @@ label {
 .friend-deck { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 12px; margin-top: 12px; border-top: 2px solid var(--border); }
 .friend-deck p { margin: 0; }
 
+/* ---------- Motion: small, bouncy touches (same easing as the flashcards) ---------- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+@keyframes pop {
+  from { opacity: 0; transform: translate(-50%, 16px) scale(0.9); }
+}
+
+/* Tiles rise in when a screen opens. Flashcard faces are skipped: their transform is the 3D flip. */
+.tile:not(.flip-face) { animation: rise 0.4s cubic-bezier(0.34, 1.45, 0.5, 1) both; }
+/* Deck tiles come in one after another */
+.deck-grid > .tile:nth-child(2) { animation-delay: 0.05s; }
+.deck-grid > .tile:nth-child(3) { animation-delay: 0.1s; }
+.deck-grid > .tile:nth-child(4) { animation-delay: 0.15s; }
+.deck-grid > .tile:nth-child(n + 5) { animation-delay: 0.2s; }
+
+/* Opening the Images dropdown */
+.image-dropdown[open] > :not(summary) { animation: rise 0.3s ease-out; }
+
+/* The toast pops up from the bottom */
+.toast { animation: pop 0.35s cubic-bezier(0.34, 1.45, 0.5, 1); }
+
+/* Hover lifts (only with a mouse, so taps on phones don't leave things raised) */
+.btn, .deck-item { transition: transform 0.15s ease-out; }
+@media (hover: hover) {
+  .btn:hover:not(:disabled):not(:active) { transform: translateY(-2px); }
+  .deck-item:hover { transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile, .toast, .image-dropdown[open] > * { animation: none !important; }
+  .btn, .deck-item { transition: none; }
+}
+
 /* ---------- Mobile: thumb-friendly layout, not just a narrower desktop ---------- */
 @media (max-width: 560px) {
   #app { padding: 14px 14px 40px; }
@@ -524,6 +569,7 @@ label {
     bottom: 16px;
     transform: none;
     text-align: center;
+    animation-name: rise; /* "pop" includes the desktop centring shift, which phones don't use */
   }
 
   /* Page headers: title first, then the main action(s) full width */

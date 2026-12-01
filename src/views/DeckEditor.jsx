@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { loadDeck, saveDeck, deleteDeck, deleteDeckImage, newDeckUrl, uploadDeckImages, validateDeckImage } from "../solid/pod.js";
 import { getVisibility, setVisibility, buildLink } from "../solid/sharing.js";
 import { DeckImage, Loading, ErrorBox, VisibilityBadge, Icon } from "../components.jsx";
@@ -69,6 +69,21 @@ export default function DeckEditor({ container, deckUrl, onOpen, onStudy, onBack
       .catch((e) => setError(e.message));
   }, [deckUrl]);
 
+  // After a card swap is drawn: start each tile at its old position and slide it to the new one.
+  // (Hooks must stay above the early returns below, or React crashes when the deck finishes loading.)
+  const moving = useRef(null); // [[new index, old screen position], ...] of the two swapped cards
+  useLayoutEffect(() => {
+    const moves = moving.current;
+    moving.current = null;
+    if (!moves || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (const [index, oldTop] of moves) {
+      const tile = document.getElementById(`card-${index}`);
+      const distance = oldTop - tile.getBoundingClientRect().top;
+      tile.animate([{ transform: `translateY(${distance}px)` }, { transform: "none" }],
+        { duration: 350, easing: "cubic-bezier(0.34, 1.45, 0.5, 1)" }); // same bouncy easing as the study cards
+    }
+  });
+
   if (error) return <ErrorBox onRetry={onBack}>{error}</ErrorBox>;
   if (!deck) return <Loading text="Opening deck…" />;
 
@@ -78,6 +93,9 @@ export default function DeckEditor({ container, deckUrl, onOpen, onStudy, onBack
   const addCard = () => setField("cards", [...deck.cards, { front: "", back: "" }]);   // add an empty card
   const removeCard = (i) => setField("cards", deck.cards.filter((_, j) => j !== i));   // remove card number i
   const moveCard = (i, step) => {                                                       // move card i up (-1) or down (+1)
+    // Remember where both tiles are now, so they can slide from there after the swap.
+    const top = (index) => document.getElementById(`card-${index}`).getBoundingClientRect().top;
+    moving.current = [[i + step, top(i)], [i, top(i + step)]];
     const cards = [...deck.cards];
     [cards[i], cards[i + step]] = [cards[i + step], cards[i]];                          // swap with its neighbour
     setField("cards", cards);
@@ -187,7 +205,7 @@ export default function DeckEditor({ container, deckUrl, onOpen, onStudy, onBack
       {/* The cards: one tile each, with front/back fields and a remove button */}
       <h2>Cards ({deck.cards.length})</h2>
       {deck.cards.map((c, i) => (
-        <div className="tile" key={i}>
+        <div className="tile" key={i} id={`card-${i}`}>
           <div className="spread">
             <span className="card-num">#{i + 1}</span>
             <div className="row" style={{ gap: 6 }}>
@@ -200,6 +218,9 @@ export default function DeckEditor({ container, deckUrl, onOpen, onStudy, onBack
           <input value={c.front} onChange={(e) => setCard(i, "front", e.target.value)} />
           <label>Back</label>
           <input value={c.back} onChange={(e) => setCard(i, "back", e.target.value)} />
+          {/* Images are folded away so the card list stays short; the count shows which cards have some. */}
+          <details className="image-dropdown">
+          <summary>Images ({[c.image || c.imageFile, c.backImage || c.backImageFile].filter(Boolean).length})</summary>
           {/* Two image slots per card (front and back); the same code runs for both. */}
           {[
             { key: "image", fileKey: "imageFile", label: "Front image" },
@@ -248,6 +269,7 @@ export default function DeckEditor({ container, deckUrl, onOpen, onStudy, onBack
             </div>
           ))}
           <p className="muted image-help">JPEG, PNG, GIF, or WebP · 5 MB max · saved with the deck</p>
+          </details>
         </div>
       ))}
       <button className="btn btn-ghost" onClick={addCard}>+ Add card</button>
